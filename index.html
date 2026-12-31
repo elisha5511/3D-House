@@ -53,6 +53,14 @@ select{font:16px Heebo,system-ui,sans-serif;width:100%;min-height:38px;border-ra
 .row button.p{background:var(--acc);border-color:var(--acc);color:#fff}
 textarea{width:100%;font:15px/1.45 Heebo,system-ui,sans-serif;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:10px;min-height:110px;margin-top:8px}
 .note{font-size:13px;color:var(--mut);margin-top:8px}
+#terms{position:fixed;inset:0;background:rgba(10,12,14,.72);display:flex;align-items:center;justify-content:center;padding:16px;z-index:10}
+#terms[hidden]{display:none}
+#terms .card{max-width:560px;padding:20px}
+#terms h2{font:800 22px/1.2 Heebo,system-ui,sans-serif;margin:0 0 10px}
+#terms p{margin:0 0 10px;font-size:16px}
+#terms [lang=en]{font-size:14px;color:var(--mut)}
+#terms .row button{flex:1}
+.warn{font-size:14px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:14px 0 0}
 #load{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;font:600 16px Heebo,system-ui,sans-serif;color:#334}
 @media(max-width:700px){#ui{width:calc(100vw - 24px);max-height:55vh}#help{display:none}#pad{display:grid}#shot{bottom:16px}}
 @media(pointer:coarse){#pad{display:grid}#help{display:none}}
@@ -64,6 +72,7 @@ textarea{width:100%;font:15px/1.45 Heebo,system-ui,sans-serif;border-radius:10px
 <div id="ui">
   <div class="top"><h1>סיור בבית</h1><button id="tog" aria-expanded="true" aria-label="סגירת התפריט"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg><span>תפריט</span></button></div>
   <div id="body">
+    <p class="warn"><strong>להמחשה בלבד.</strong> לא תוכנית עבודה ואין להסתמך על המודל. יש לבדוק הכול מול התוכניות המקוריות, והן הקובעות. <button id="termsOpen" style="border:0;background:none;color:inherit;font:inherit;text-decoration:underline;padding:6px 0;cursor:pointer">להבהרה המלאה</button></p>
     <div class="lbl"><span>תצוגה</span></div>
     <div class="seg"><button id="mWalk">הליכה בפנים</button><button id="mOrbit" class="on">מבט מבחוץ</button></div>
     <div class="lbl"><span>קומה</span></div>
@@ -103,7 +112,19 @@ textarea{width:100%;font:15px/1.45 Heebo,system-ui,sans-serif;border-radius:10px
     <img id="img" alt="תמונה של הבית מהמודל">
     <div class="row"><button class="p" id="save">שמירת תמונה</button><button id="copy">העתקת הטקסט ל־AI</button><button id="close">סגירה</button></div>
     <p class="note" id="saveNote"></p>
+    <p class="note">התמונה להמחשה בלבד, וכך גם כל תמונה שתיווצר ממנה ב־AI. אין להסתמך עליה במקום התוכניות המקוריות.</p>
     <textarea id="prompt" aria-label="טקסט ל־AI"></textarea>
+  </div>
+</div>
+
+<div id="terms" role="dialog" aria-modal="true" aria-labelledby="termsH">
+  <div class="card">
+    <h2 id="termsH">להמחשה בלבד</h2>
+    <p>המודל והתמונות המופקות ממנו נועדו להמחשה כללית בלבד. הם אינם תוכנית אדריכלית, הנדסית או תוכנית עבודה, ואין להסתמך עליהם לצורך בנייה, הזמנת חומרים, תמחור, רישוי, רכישה או כל החלטה אחרת.</p>
+    <p>ייתכנו טעויות, השמטות ואי־התאמות במידות, בחומרים, בצבעים ובפרטים. כל נתון יש לבדוק מול התוכניות המקוריות והעדכניות ומול אנשי המקצוע המוסמכים. בכל סתירה, התוכניות המקוריות הן הקובעות.</p>
+    <p>המודל מוצג כמות שהוא (AS IS), ללא אחריות מכל סוג. השימוש בו הוא באחריות המשתמש בלבד, ויוצר המודל ומפרסמו לא יישאו באחריות לנזק, להוצאה או להפסד שייגרמו מהסתמכות עליו, ככל שהדין מתיר.</p>
+    <p lang="en" dir="ltr">For illustration only. Not an architectural, engineering or construction plan; do not rely on it. Check everything against the original plans, which prevail. Provided as is, without warranty or liability, to the extent permitted by law.</p>
+    <div class="row"><button class="p" id="termsOk">קראתי והבנתי</button></div>
   </div>
 </div>
 
@@ -581,6 +602,8 @@ $('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('prompt').
 $('close').onclick=()=>$('modal').classList.remove('on');
 $('modal').addEventListener('click',e=>{if(e.target.id==='modal')$('modal').classList.remove('on')});
 addEventListener('keydown',e=>{if(e.key==='Escape')$('modal').classList.remove('on')});
+
+$('termsOk').onclick=()=>{$('terms').hidden=true;cv.focus()};$('termsOpen').onclick=()=>{$('terms').hidden=false;$('termsOk').focus()};
 
 // ---------- loop ----------
 function resize(){const w=innerWidth,h=innerHeight;rd.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
